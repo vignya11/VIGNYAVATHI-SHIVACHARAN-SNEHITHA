@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Driver Detection | DriveSafeChain</title><link rel="stylesheet" href="style.css"></head>
+<body><nav><div class="logo">🚗 DriveSafeChain</div><ul><li><a href="index.html">Home</a></li>
+<li><a href="detection.html">Detection</a></li><li><a href="dashboard.html">Dashboard</a></li></ul></nav>
+<section class="features"><h2>Driver Drowsiness Detection</h2><div class="card" style="max-width:800px;margin:auto">
+<video id="video" width="640" height="480" autoplay playsinline></video><br>
+<button class="btn" onclick="startCamera()">Start Camera</button>
+<button class="btn" onclick="runDetection()">Run Detection</button>
+<button class="btn" onclick="saveBlockchain()">Save to Cardano</button>
+<h3>Driver Status: <span id="status">Not checked</span></h3><p>Confidence: <span id="confidence">-</span></p>
+<p id="message"></p></div></section><footer>© 2026 DriveSafeChain</footer>
+<script>
+const API="http://127.0.0.1:5000"; let lastStatus="Drowsy";
+async function startCamera(){try{document.getElementById("video").srcObject=await navigator.mediaDevices.getUserMedia({video:true});}
+catch(e){document.getElementById("message").textContent="Camera permission denied or unavailable.";}}
+async function runDetection(){try{const r=await fetch(API+"/start_detection"); const d=await r.json(); lastStatus=d.driver_status;
+document.getElementById("status").textContent=d.driver_status; document.getElementById("confidence").textContent=d.confidence+"%";}
+catch(e){document.getElementById("message").textContent="Could not connect to backend.";}}
+async function saveBlockchain(){try{const r=await fetch(API+"/save_blockchain",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({driver:"Driver01",status:lastStatus})}); const d=await r.json();
+document.getElementById("message").textContent="Saved. Transaction: "+d.transaction_hash;}
+catch(e){document.getElementById("message").textContent="Save failed.";}}
+</script></body></html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | DriveSafeChain</title><link rel="stylesheet" href="style.css"></head>
+<body><nav><div class="logo">🚗 DriveSafeChain</div><ul><li><a href="index.html">Home</a></li>
+<li><a href="detection.html">Detection</a></li><li><a href="dashboard.html">Dashboard</a></li></ul></nav>
+<section class="features"><h2>Driver Dashboard</h2><div class="cards">
+<div class="card"><h3>Total Drivers</h3><h1 id="drivers">0</h1></div>
+<div class="card"><h3>Drowsiness Alerts</h3><h1 id="alerts">0</h1></div>
+<div class="card"><h3>Blockchain Records</h3><h1 id="blocks">0</h1></div></div><br>
+<div class="card" style="max-width:900px;margin:auto;width:100%"><h2>Recent Detection Records</h2>
+<table><thead><tr><th>Driver</th><th>Status</th><th>Time</th><th>Transaction</th></tr></thead><tbody id="records"></tbody></table></div>
+</section><footer>© 2026 DriveSafeChain</footer>
+<script>
+const API="http://127.0.0.1:5000";
+async function load(){try{
+ const [sres,rres]=await Promise.all([fetch(API+"/dashboard"),fetch(API+"/get_records")]);
+ const s=await sres.json(), rows=await rres.json();
+ drivers.textContent=s.total_drivers; alerts.textContent=s.today_alerts; blocks.textContent=s.blockchain_records;
+ document.getElementById("records").innerHTML=rows.map(r=>`<tr><td>${r.driver}</td><td>${r.status}</td><td>${r.time}</td><td>${r.transaction_hash}</td></tr>`).join("");
+}catch(e){document.getElementById("records").innerHTML='<tr><td colspan="4">Backend unavailable</td></tr>';}}
+load();
+</script></body></html>

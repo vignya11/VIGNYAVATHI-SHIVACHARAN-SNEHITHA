@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriveSafeChain</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="logo">🚗 DriveSafeChain</div><ul>
+<li><a href="index.html">Home</a></li><li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="detection.html">Detection</a></li></ul></nav>
+<section class="features"><h2>AI Driver Drowsiness Detection</h2>
+<div class="card" style="max-width:800px;margin:auto">
+<p>Detect sleepy drivers using AI and securely verify records using Cardano blockchain simulation.</p>
+<button class="btn" onclick="detect()">Detect Drowsiness</button>
+<button class="btn" onclick="blockchain()">Cardano Status</button>
+<div id="result">Waiting for action...</div></div></section>
+<footer>© 2026 DriveSafeChain | Cardano Blockchain Project</footer>
+<script>
+const API="http://127.0.0.1:5000";
+async function detect(){
+ const box=document.getElementById("result");
+ try{const res=await fetch(API+"/detect",{method:"POST"}); if(!res.ok) throw new Error("HTTP "+res.status);
+ const data=await res.json(); box.innerHTML=`Driver Status: ${data.driver_status}<br><br>Confidence: ${data.confidence}%`;}
+ catch(e){box.textContent="Backend error: "+e.message+". Start Flask on port 5000.";}
+}
+async function blockchain(){
+ const box=document.getElementById("result");
+ try{const res=await fetch(API+"/cardano"); if(!res.ok) throw new Error("HTTP "+res.status);
+ const data=await res.json(); box.innerHTML=`Blockchain: ${data.status}<br><br>Network: ${data.network}<br><br>Hash: ${data.hash}<br><br>Transaction ID: ${data.transaction_id}`;}
+ catch(e){box.textContent="Backend error: "+e.message;}
+}
+</script></body></html>

@@ -1,0 +1,229 @@
+/* Google Font */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    color:#333;
+}
+
+/* Navbar */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    background:#0d47a1;
+    color:white;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#ffd54f;
+}
+
+/* Hero */
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:70px 8%;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    flex:1;
+    min-width:300px;
+}
+
+.hero-text h1{
+    font-size:48px;
+    color:#0d47a1;
+}
+
+.hero-text p{
+    margin:20px 0;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    background:#0d47a1;
+    color:white;
+    text-decoration:none;
+    padding:12px 28px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#1565c0;
+}
+
+.hero-image{
+    flex:1;
+    text-align:center;
+}
+
+.hero-image img{
+    width:380px;
+    max-width:100%;
+}
+
+/* Features */
+
+.features{
+    padding:60px 8%;
+    text-align:center;
+}
+
+.features h2{
+    margin-bottom:40px;
+    color:#0d47a1;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:300px;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    color:#0d47a1;
+    margin-bottom:15px;
+}
+
+/* Workflow */
+
+.workflow{
+    background:#0d47a1;
+    color:white;
+    padding:50px;
+    text-align:center;
+}
+
+.workflow h2{
+    margin-bottom:20px;
+}
+
+/* Footer */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero-text h1{
+    font-size:36px;
+}
+
+nav{
+    flex-direction:column;
+}
+
+nav ul{
+    margin-top:15px;
+}
+
+}
+video{
+    border-radius:10px;
+    border:4px solid #0d47a1;
+    width:100%;
+    max-width:640px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    margin:10px;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#0d47a1;
+    color:white;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+table tr:hover{
+    background:#f2f2f2;
+}
+#walletStatus{
+
+    font-weight:bold;
+    margin-top:10px;
+
+}
+
+#walletAddress{
+
+    margin-top:10px;
+    color:#0d47a1;
+    word-break:break-word;
+
+}
